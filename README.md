@@ -7,12 +7,13 @@ informa nome, turma/setor e telefone, e paga **na retirada** (dinheiro ou Pix).
 
 ```bash
 npm install
-cp .env.example .env     # no Windows: copy .env.example .env  (depois edite a senha)
+npm run senha            # pergunta a senha do admin e cria o arquivo .env (rode de novo para trocar)
 npm run dev              # reinicia sozinho ao salvar (ou: npm start)
 ```
 
 - Site: http://localhost:3000
-- Painel da equipe: http://localhost:3000/admin/login.html (senha = `ADMIN_SENHA` do `.env`)
+- Painel da equipe: http://localhost:3000/admin/login.html (a senha é a que você digitou no `npm run senha`)
+- **Nunca escreva a senha no `.env.example`** (ele vai para o GitHub). A senha real fica só no `.env`, que o Git ignora.
 - Testes automáticos: `npm test`
 
 ## Como funciona

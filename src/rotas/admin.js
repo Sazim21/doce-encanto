@@ -9,7 +9,7 @@ const falha = (res, msg, codigo = 400) => res.status(codigo).json({ erro: msg })
 
 // ---------- Login (aberto) ----------
 router.post('/login', (req, res) => {
-    if (!auth.senhaConfigurada()) return falha(res, 'Defina ADMIN_SENHA no arquivo .env (veja o README).', 503);
+    if (!auth.senhaConfigurada()) return falha(res, 'Senha do admin não definida. Rode "npm run senha" no projeto (veja o README).', 503);
     if (auth.bloqueado(req.ip)) return falha(res, 'Muitas tentativas. Aguarde 15 minutos.', 429);
     if (!auth.senhaCorreta(String((req.body && req.body.senha) || ''))) {
         auth.registrarFalha(req.ip);

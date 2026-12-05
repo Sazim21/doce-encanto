@@ -35,7 +35,11 @@ function lerCookie(req, nome) {
     return null;
 }
 
-const senhaConfigurada = () => Boolean(process.env.ADMIN_SENHA);
+// Considera "não configurada" se estiver vazia ou ainda com o texto de exemplo do .env.example
+const senhaConfigurada = () => {
+    const s = process.env.ADMIN_SENHA;
+    return Boolean(s) && !s.toLowerCase().startsWith('troque-por');
+};
 
 function senhaCorreta(informada) {
     const hash = (t) => crypto.createHash('sha256').update(t).digest();

@@ -8,7 +8,8 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
     console.log(`Doce Encanto rodando na porta ${PORT}`);
-    if (!process.env.ADMIN_SENHA) {
-        console.warn('Aviso: ADMIN_SENHA não definida. O painel admin ficará desativado (veja o README).');
+    const s = process.env.ADMIN_SENHA;
+    if (!s || s.toLowerCase().startsWith('troque-por')) {
+        console.warn('Aviso: senha do admin não definida. Rode "npm run senha" para criar o .env (o painel fica desativado até lá).');
     }
 });
