@@ -129,6 +129,18 @@ test('admin cria, edita e oculta produtos', async () => {
     assert.ok(!publicos.some((p) => p.id === 'torta-de-limao'));
 });
 
+test('admin exclui pedido', async () => {
+    assert.equal((await chamar('/api/admin/pedidos/2', { metodo: 'DELETE' })).status, 401);   // sem login
+    const h = { Cookie: cookie };
+    const r = await chamar('/api/admin/pedidos/2', { metodo: 'DELETE', headers: h });
+    assert.equal(r.status, 200);
+    assert.equal((await r.json()).numero, 'DE-0002');
+    assert.equal((await chamar('/api/admin/pedidos/2', { metodo: 'DELETE', headers: h })).status, 404);
+    const lista = await (await chamar('/api/admin/pedidos', { headers: h })).json();
+    assert.equal(lista.length, 3);
+    assert.ok(!lista.some((p) => p.id === 2));
+});
+
 test('logout responde ok', async () => {
     const r = await chamar('/api/admin/logout', { corpo: {} });
     assert.equal(r.status, 200);

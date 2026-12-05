@@ -63,3 +63,26 @@ body.admin header { padding: 14px 5%; flex-wrap: wrap; gap: 10px; }
 
 .dica { font-size: 13px; line-height: 1.5; }
 .dica code { background: var(--cor-creme); padding: 1px 4px; border-radius: 4px; }
+
+/* Botão de excluir e janela de confirmação */
+.btn-perigo,
+button.btn-perigo { background: #b3261e; color: var(--cor-branco); border: 0; }
+.btn-perigo:hover { background: #8a1c16; }
+.acoes .btn-perigo { margin-left: auto; }
+
+.dialogo {
+    border: 0;
+    border-radius: 14px;
+    padding: 24px;
+    max-width: min(440px, 92vw);
+    margin: auto;
+    color: var(--cor-texto);
+    box-shadow: 0 12px 40px rgba(74, 46, 27, 0.35);
+}
+
+.dialogo::backdrop { background: rgba(74, 46, 27, 0.5); }
+.dialogo p { line-height: 1.6; margin: 8px 0 20px; }
+.dialogo .acoes { justify-content: flex-end; }
+.dialogo .titulo-secao { margin-top: 0; }
+
+.login-caixa .voltar { margin-top: 20px; font-size: 14px; }

@@ -9,7 +9,7 @@ const produtos = [
     { id: 'brownie-de-chocolate', nome: 'Brownie de chocolate', descricao: 'Casquinha crocante, interior macio e pedaços de chocolate.', precoCentavos: 700, categoria: 'Para comer na hora', imagem: SEM_FOTO, ativo: true },
     { id: 'cookie-com-gotas', nome: 'Cookie com gotas de chocolate', descricao: 'Crocante por fora, macio por dentro.', precoCentavos: 600, categoria: 'Para comer na hora', imagem: SEM_FOTO, ativo: true },
     { id: 'fatia-bolo-cenoura', nome: 'Fatia de bolo de cenoura', descricao: 'Bolo fofinho com cobertura de chocolate.', precoCentavos: 600, categoria: 'Bolos', imagem: SEM_FOTO, ativo: true },
-    { id: 'bolo-no-pote-ninho', nome: 'Bolo no pote de ninho', descricao: 'Camadas de bolo, creme de leite ninho e morango.', precoCentavos: 1200, categoria: 'Bolos', imagem: SEM_FOTO, ativo: true }
+    { id: 'bolo-de-ninho-no-pote', nome: 'Bolo de ninho no pote', descricao: 'Bolo macio com creme de leite ninho, servido no potinho.', precoCentavos: 1200, categoria: 'Bolos', imagem: SEM_FOTO, ativo: true }
 ];
 
 // Regras de retirada. Podem ser sobrescritas criando o arquivo data/config.json.

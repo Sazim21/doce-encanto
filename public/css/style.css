@@ -358,3 +358,15 @@ label.opcao { flex-direction: row; align-items: center; gap: 10px; font-weight: 
 .badge[hidden] { display: none; }
 button.btn-secundario { border: 2px solid var(--cor-ameixa); }
 .confirmacao > * { margin-bottom: 14px; }
+
+/* Texto corrido das páginas institucionais */
+.texto-pagina { max-width: 780px; }
+.texto-pagina h2.titulo-secao { margin-top: 32px; }
+.texto-pagina ul,
+.texto-pagina ol { margin: 0 0 16px 24px; line-height: 1.7; }
+.texto-pagina li { margin-bottom: 6px; }
+
+/* Acesso da equipe, discreto no rodapé */
+.link-equipe { margin-top: 6px; font-size: 13px; }
+.link-equipe a { color: var(--cor-marrom); opacity: 0.8; }
+.link-equipe a:hover { opacity: 1; }

@@ -79,6 +79,18 @@ router.patch('/pedidos/:id', async (req, res) => {
     res.json(pedido);
 });
 
+// Exclui o pedido de vez (não dá para desfazer). O número dos próximos pedidos continua a sequência.
+router.delete('/pedidos/:id', async (req, res) => {
+    const id = Number(req.params.id);
+    const removido = await store.atualizar('pedidos.json', store.PEDIDOS_VAZIO, (dados) => {
+        const posicao = dados.pedidos.findIndex((x) => x.id === id);
+        if (posicao === -1) return null;
+        return dados.pedidos.splice(posicao, 1)[0];
+    });
+    if (!removido) return falha(res, 'Pedido não encontrado.', 404);
+    res.json({ ok: true, numero: removido.numero });
+});
+
 // ---------- Produtos ----------
 function validarProduto(b = {}) {
     const nome = typeof b.nome === 'string' ? b.nome.trim().slice(0, 80) : '';

@@ -47,6 +47,17 @@
         <div id="lista-pedidos"></div>
     </main>
 
+    <dialog id="dialogo-excluir" class="dialogo" aria-labelledby="dialogo-titulo">
+        <form method="dialog">
+            <h2 class="titulo-secao" id="dialogo-titulo">Excluir pedido</h2>
+            <p id="dialogo-texto"></p>
+            <div class="acoes">
+                <button class="btn btn-secundario" value="cancelar" autofocus>Cancelar</button>
+                <button class="btn btn-perigo" value="excluir">Excluir definitivamente</button>
+            </div>
+        </form>
+    </dialog>
+
     <script src="/js/main.js"></script>
     <script src="/js/admin.js"></script>
 </body>

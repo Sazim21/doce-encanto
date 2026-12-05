@@ -23,8 +23,13 @@
     }
 
     // ---------- Login ----------
-    function login() {
+    async function login() {
         const f = document.getElementById('form-login');
+        // Quem já está logado vai direto para o painel
+        try { await api('/api/admin/sessao'); location.href = '/admin/dashboard.html'; return; } catch { /* não logado: segue */ }
+        document.getElementById('mostrar-senha').addEventListener('change', (e) => {
+            f.senha.type = e.target.checked ? 'text' : 'password';
+        });
         f.addEventListener('submit', async (e) => {
             e.preventDefault();
             mostrarMsg('');
@@ -60,6 +65,18 @@
         const fStatus = document.getElementById('filtro-status');
         const fData = document.getElementById('filtro-data');
 
+        // Janela de confirmação antes de excluir
+        function confirmarExclusao(p) {
+            return new Promise((resolve) => {
+                const d = document.getElementById('dialogo-excluir');
+                document.getElementById('dialogo-texto').textContent =
+                    `Excluir o pedido ${p.numero} de ${p.cliente.nome}? Esta ação não pode ser desfeita.`;
+                d.returnValue = '';
+                d.addEventListener('close', () => resolve(d.returnValue === 'excluir'), { once: true });
+                d.showModal();
+            });
+        }
+
         function cartaoPedido(p) {
             const tel = p.cliente.telefone;
             const selecao = el('select', { 'aria-label': `Status do pedido ${p.numero}` },
@@ -85,7 +102,17 @@
                 el('p', { text: `Retirada: ${dataBR(p.retirada.data)} · Pagamento: ${PAGAMENTO[p.pagamento]}` }),
                 el('div', { class: 'acoes' },
                     el('label', {}, 'Status ', selecao),
-                    el('label', { class: 'opcao' }, pago, ' Pago')));
+                    el('label', { class: 'opcao' }, pago, ' Pago'),
+                    el('button', {
+                        type: 'button', class: 'btn btn-perigo btn-pequeno', text: 'Excluir',
+                        'aria-label': `Excluir o pedido ${p.numero}`,
+                        onclick: async () => {
+                            if (!(await confirmarExclusao(p))) return;
+                            mostrarMsg('');
+                            try { await api(`/api/admin/pedidos/${p.id}`, { method: 'DELETE' }); await carregar(); }
+                            catch (erro) { mostrarMsg(erro.message); }
+                        }
+                    })));
         }
 
         async function carregar() {
