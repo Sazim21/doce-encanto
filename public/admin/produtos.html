@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Produtos | Admin Doce Encanto</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body class="admin" data-pagina="produtos">
+
+    <header>
+        <strong class="admin-marca">Doce Encanto · Admin</strong>
+        <nav>
+            <a href="/admin/dashboard.html">Resumo</a>
+            <a href="/admin/pedidos.html">Pedidos</a>
+            <a href="/admin/produtos.html" aria-current="page">Produtos</a>
+            <a href="#" data-sair>Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="titulo-pagina">Produtos</h1>
+
+        <form id="form-produto" class="formulario" novalidate>
+            <h2 class="titulo-secao" id="titulo-form">Novo produto</h2>
+            <input type="hidden" name="produtoId">
+            <label>Nome <input type="text" name="nome" maxlength="80" required></label>
+            <label>Descrição <textarea name="descricao" rows="2" maxlength="300"></textarea></label>
+            <label>Preço (R$) <input type="text" name="preco" inputmode="decimal" placeholder="7,50" required></label>
+            <label>Categoria <input type="text" name="categoria" maxlength="40" placeholder="Docinhos"></label>
+            <label>Foto (caminho ou link)
+                <input type="text" name="imagem" maxlength="300" placeholder="/images/produtos/brownie.jpg">
+            </label>
+            <p class="dica">Coloque a foto na pasta <code>public/images/produtos/</code> do projeto e escreva aqui <code>/images/produtos/nome-do-arquivo.jpg</code>. Em branco = "Foto em breve".</p>
+            <label class="opcao"><input type="checkbox" name="ativo" checked> Aparece no cardápio</label>
+            <p id="msg" class="aviso aviso-erro" role="alert" hidden></p>
+            <div class="acoes">
+                <button class="btn" type="submit">Salvar</button>
+                <button class="btn btn-secundario" type="button" id="cancelar" hidden>Cancelar edição</button>
+            </div>
+        </form>
+
+        <h2 class="titulo-secao">Lista</h2>
+        <div id="lista-produtos"></div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>

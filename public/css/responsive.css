@@ -29,3 +29,19 @@
         font-size: 16px;
     }
 }
+
+@media (max-width: 700px) {
+    .titulo-pagina { font-size: 26px; }
+
+    .linha-carrinho { grid-template-columns: 56px 1fr; }
+    .linha-carrinho .controle-qtd { grid-column: 1 / -1; justify-content: flex-end; }
+
+    .grade-produtos { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cartao-corpo { padding: 10px 12px 12px; }
+    .cartao-rodape { flex-direction: column; align-items: stretch; }
+    .cartao-rodape .btn { text-align: center; }
+}
+
+@media (max-width: 380px) {
+    .grade-produtos { grid-template-columns: 1fr; }
+}

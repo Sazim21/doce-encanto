@@ -155,3 +155,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Dados gerados pelo sistema (pedidos, produtos editados no admin)
+data/

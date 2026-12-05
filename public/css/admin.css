@@ -1,0 +1,65 @@
+/* Painel admin (usa as variáveis do style.css) */
+
+body.admin header { padding: 14px 5%; flex-wrap: wrap; gap: 10px; }
+.admin-marca { color: var(--cor-ameixa); font-family: var(--fonte-titulo); font-size: 18px; }
+
+.login-caixa {
+    max-width: 380px;
+    margin: 48px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.login-caixa .formulario { text-align: left; margin-top: 16px; }
+
+.cartoes-resumo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.cartao-numero {
+    background: var(--cor-branco);
+    border: 1px solid #f0e2d0;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cartao-numero strong { font-size: 26px; color: var(--cor-ameixa); }
+
+.cartao-admin {
+    background: var(--cor-branco);
+    border: 1px solid #f0e2d0;
+    border-left: 6px solid var(--cor-oliva);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cartao-admin.status-novo { border-left-color: var(--cor-ameixa); }
+.cartao-admin.status-pronto { border-left-color: #2e7d32; }
+.cartao-admin.status-retirado { border-left-color: #9e9e9e; opacity: 0.8; }
+.cartao-admin.status-cancelado { border-left-color: #b3261e; opacity: 0.7; }
+
+.topo-pedido { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.obs { font-style: italic; }
+
+.acoes { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.acoes select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid #cdb7a0; }
+
+.filtros { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 14px; }
+.filtros label { display: flex; flex-direction: column; gap: 4px; font-weight: bold; }
+
+.linha-produto { flex-direction: row; align-items: center; gap: 12px; }
+.linha-produto img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; }
+.linha-produto > div { flex: 1; }
+.linha-produto.inativo { opacity: 0.55; }
+
+.dica { font-size: 13px; line-height: 1.5; }
+.dica code { background: var(--cor-creme); padding: 1px 4px; border-radius: 4px; }

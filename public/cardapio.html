@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cardápio | Doce Encanto</title>
+
+    <link rel="icon" href="/images/logo-doce-encanto-transparente.png">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="/index.html" class="logo">
+            <img src="/images/logo-doce-encanto-transparente.png" alt="Doce Encanto - Doces que encantam">
+        </a>
+
+        <nav>
+            <a href="/index.html">Início</a>
+            <a href="/cardapio.html" aria-current="page">Cardápio</a>
+            <a href="/sobre.html">Sobre nós</a>
+            <a href="/contato.html">Contato</a>
+            <a href="/carrinho.html">Carrinho <span class="badge" data-carrinho-contagem hidden>0</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="titulo-pagina">Cardápio</h1>
+            <p class="subtitulo">Escolha seus doces e finalize a encomenda. O pagamento é feito na retirada.</p>
+            <p class="info-retirada" data-info-retirada></p>
+
+            <div id="produtos" aria-live="polite">
+                <p class="aviso">Carregando o cardápio...</p>
+            </div>
+        </div>
+
+        <a id="barra-carrinho" class="barra-carrinho btn" href="/carrinho.html" hidden></a>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Doce Encanto. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/carrinho.js"></script>
+    <script src="/js/produtos.js"></script>
+</body>
+
+</html>

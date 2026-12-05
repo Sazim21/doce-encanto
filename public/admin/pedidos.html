@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Pedidos | Admin Doce Encanto</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body class="admin" data-pagina="pedidos">
+
+    <header>
+        <strong class="admin-marca">Doce Encanto · Admin</strong>
+        <nav>
+            <a href="/admin/dashboard.html">Resumo</a>
+            <a href="/admin/pedidos.html" aria-current="page">Pedidos</a>
+            <a href="/admin/produtos.html">Produtos</a>
+            <a href="#" data-sair>Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="titulo-pagina">Pedidos</h1>
+
+        <div class="filtros">
+            <label>Status
+                <select id="filtro-status">
+                    <option value="">Todos</option>
+                    <option value="novo">Novo</option>
+                    <option value="confirmado">Confirmado</option>
+                    <option value="pronto">Pronto</option>
+                    <option value="retirado">Retirado</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+            </label>
+            <label>Data de retirada
+                <input type="date" id="filtro-data">
+            </label>
+            <button type="button" class="btn btn-secundario btn-pequeno" id="atualizar">Atualizar</button>
+        </div>
+
+        <p id="msg" class="aviso aviso-erro" role="alert" hidden></p>
+        <div id="lista-pedidos"></div>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>

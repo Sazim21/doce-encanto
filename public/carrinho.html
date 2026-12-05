@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Carrinho | Doce Encanto</title>
+
+    <link rel="icon" href="/images/logo-doce-encanto-transparente.png">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="/index.html" class="logo">
+            <img src="/images/logo-doce-encanto-transparente.png" alt="Doce Encanto - Doces que encantam">
+        </a>
+
+        <nav>
+            <a href="/index.html">Início</a>
+            <a href="/cardapio.html">Cardápio</a>
+            <a href="/sobre.html">Sobre nós</a>
+            <a href="/contato.html">Contato</a>
+            <a href="/carrinho.html" aria-current="page">Carrinho <span class="badge" data-carrinho-contagem hidden>0</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="titulo-pagina">Seu carrinho</h1>
+
+            <div id="carrinho-vazio" class="aviso" hidden>
+                Seu carrinho está vazio. <a href="/cardapio.html">Ver o cardápio</a>
+            </div>
+
+            <div id="carrinho-conteudo" hidden>
+                <div id="linhas" class="linhas-carrinho"></div>
+                <p class="resumo-total">Total: <strong id="total">R$ 0,00</strong></p>
+
+                <h2 class="titulo-secao">Seus dados</h2>
+                <form id="form-pedido" class="formulario" novalidate>
+                    <label>Nome completo
+                        <input type="text" name="nome" autocomplete="name" maxlength="100" required>
+                    </label>
+
+                    <label>Turma ou setor
+                        <input type="text" name="turma" maxlength="60" required>
+                    </label>
+
+                    <label>Telefone com DDD (de preferência WhatsApp)
+                        <input type="tel" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="20" required>
+                    </label>
+
+                    <label>Dia da retirada
+                        <select name="retiradaData" required></select>
+                    </label>
+
+                    <fieldset>
+                        <legend>Forma de pagamento (feito na retirada)</legend>
+                        <label class="opcao"><input type="radio" name="pagamento" value="dinheiro" required> Dinheiro</label>
+                        <label class="opcao"><input type="radio" name="pagamento" value="pix"> Pix</label>
+                    </fieldset>
+
+                    <label>Observações (opcional)
+                        <textarea name="observacoes" rows="2" maxlength="300"></textarea>
+                    </label>
+
+                    <!-- Campo-armadilha para robôs: pessoas não veem nem preenchem -->
+                    <label class="oculto" aria-hidden="true">Não preencha
+                        <input type="text" name="site" tabindex="-1" autocomplete="off">
+                    </label>
+
+                    <label class="opcao aceite">
+                        <input type="checkbox" name="aceitePrivacidade" required>
+                        Concordo em usar meu nome, turma/setor e telefone apenas para organizar esta encomenda.
+                    </label>
+
+                    <p id="msg-erro" class="aviso aviso-erro" role="alert" hidden></p>
+                    <button type="submit" class="btn" id="botao-enviar">Enviar encomenda</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Doce Encanto. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/carrinho.js"></script>
+    <script src="/js/finalizar.js"></script>
+</body>
+
+</html>

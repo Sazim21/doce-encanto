@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Foto em breve">
+  <rect width="400" height="300" fill="#fdf0de"/>
+  <g fill="none" stroke="#743c54" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 140c-20-4-30-26-15-42 9-10 24-11 34-4 5-19 22-31 41-27 15 3 26 15 28 30 17-2 32 13 27 30-4 13-16 19-28 17"/>
+    <path d="M168 140h106v34H168z"/>
+  </g>
+  <path d="M208 160c0-9 8-12 11-6 3-6 11-3 11 6 0 8-11 15-11 15s-11-7-11-15z" fill="#84743c"/>
+  <text x="200" y="236" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#6c4424">Foto em breve</text>
+</svg>
