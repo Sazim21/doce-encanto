@@ -8,13 +8,15 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "node --test",
-    "senha": "node scripts/criar-env.js"
+    "senha": "node scripts/criar-env.js",
+    "banco": "node scripts/definir-banco.js"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
     "dotenv": "^17.2.0",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
   }
 }

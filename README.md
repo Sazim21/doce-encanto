@@ -14,7 +14,7 @@ npm run dev              # reinicia sozinho ao salvar (ou: npm start)
 - Site: http://localhost:3000
 - Painel da equipe: http://localhost:3000/admin/login.html (a senha é a que você digitou no `npm run senha`)
 - **Nunca escreva a senha no `.env.example`** (ele vai para o GitHub). A senha real fica só no `.env`, que o Git ignora.
-- Testes automáticos: `npm test`
+- Testes automáticos: `npm test` (usam arquivos temporários; nunca mexem no seu banco real)
 
 ## Como funciona
 
@@ -23,22 +23,37 @@ npm run dev              # reinicia sozinho ao salvar (ou: npm start)
 - **Fotos:** coloque o arquivo em `public/images/produtos/` e informe `/images/produtos/arquivo.jpg` no painel.
 - **Retirada:** dias e horários ficam em `src/dados-iniciais.js` (`config`): hoje, quartas das 09:45 às 10:15,
   com encomendas fechando na véspera às 18h. Ajuste lá (dia da semana, horário, local, prazo).
-- **Pedidos:** salvos em `data/pedidos.json` (ignorado pelo Git). Status: novo → confirmado → pronto → retirado.
+- **Pedidos:** salvos no banco (ou em `data/pedidos.json` no modo arquivos). Status: novo → confirmado → pronto → retirado.
 - **Segurança:** preços e totais são calculados no servidor; o admin usa senha + cookie assinado.
+
+## Banco de dados (Supabase)
+
+Com `DATABASE_URL` definida, pedidos, produtos e configurações ficam no PostgreSQL do Supabase
+(a tabela `documentos` é criada sozinha na primeira vez). Sem ela, o sistema usa arquivos em `data/`
+(só para testar no computador).
+
+1. No Supabase, crie um projeto (região South America / São Paulo) e guarde a senha do banco.
+2. Clique em **Connect** > **Session pooler** e copie a string. Use a *Session pooler*: a conexão
+   direta não funciona no Render.
+3. No terminal do projeto: `npm run banco`, cole a string (já com a senha no lugar de `[YOUR-PASSWORD]`).
+   O comando testa a conexão e só salva no `.env` se funcionar.
+4. `npm run dev`: o log mostra "dados em: banco". Também aparece em `/api/status`.
+
+Dica: use uma senha de banco só com letras e números, para não precisar codificar símbolos na string.
 
 ## Publicar no Render (gratuito)
 
 1. Crie um *Web Service* ligado a este repositório.
 2. Build Command: `npm install` · Start Command: `npm start`
-3. Em *Environment*, crie `ADMIN_SENHA` e `SESSAO_SEGREDO` (o `.env` não vai para o GitHub).
+3. Em *Environment*, cadastre `ADMIN_SENHA`, `SESSAO_SEGREDO` e `DATABASE_URL` (o `.env` não vai para o GitHub).
+4. Depois do deploy, abra `/api/status`: deve mostrar `"armazenamento":"banco"`.
 
-> **Importante:** no plano gratuito o disco do Render é apagado a cada novo deploy ou reinício,
-> então `data/` pode ser perdido. Próximo passo do projeto: guardar produtos e pedidos em um banco
-> (Supabase/PostgreSQL). O site também "dorme" quando fica parado e o primeiro acesso demora cerca de 1 minuto.
+> O site gratuito "dorme" quando fica parado e o primeiro acesso demora cerca de 1 minuto.
+> Projetos gratuitos do Supabase também podem ser pausados após um período sem uso: confira o prazo no painel.
 
 ## Estrutura
 
 - `server.js` liga o servidor · `src/app.js` monta o Express
 - `src/rotas/publico.js` (cardápio, retiradas, pedidos) · `src/rotas/admin.js` (painel)
-- `src/store.js` (arquivos JSON) · `src/auth.js` (login) · `src/retiradas.js` (datas)
+- `src/store.js` (banco PostgreSQL ou arquivos JSON) · `src/auth.js` (login) · `src/retiradas.js` (datas)
 - `public/` páginas, CSS, JS e imagens · `public/css/style.css` tem as cores do logo nas variáveis do topo

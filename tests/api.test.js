@@ -9,7 +9,12 @@ process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'doce-'));
 process.env.ADMIN_SENHA = 'senha-de-teste';
 process.env.SESSAO_SEGREDO = 'segredo-de-teste';
 
+// Para testar também contra um PostgreSQL de verdade:  TEST_DATABASE_URL=postgresql://... npm test
+if (process.env.TEST_DATABASE_URL) process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
+else delete process.env.DATABASE_URL;
+
 const app = require('../src/app');
+const store = require('../src/store');
 let servidor, base, cookie, retirada;
 
 const chamar = (url, { corpo, metodo, headers = {} } = {}) => fetch(base + url, {
@@ -25,10 +30,18 @@ const pedidoValido = () => ({
 });
 
 test.before(async () => {
+    if (process.env.DATABASE_URL) {
+        await store.iniciar();
+        const { Client } = require('pg');
+        const c = new Client({ connectionString: process.env.DATABASE_URL });
+        await c.connect();
+        await c.query('DELETE FROM documentos');
+        await c.end();
+    }
     await new Promise((ok) => { servidor = app.listen(0, '127.0.0.1', ok); });
     base = `http://127.0.0.1:${servidor.address().port}`;
 });
-test.after(() => servidor.close());
+test.after(async () => { servidor.close(); await store.encerrar(); });
 
 test('lista produtos ativos e tem datas de retirada', async () => {
     const produtos = await (await chamar('/api/produtos')).json();

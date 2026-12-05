@@ -3,6 +3,7 @@ const path = require('path');
 const publico = require('./rotas/publico');
 const admin = require('./rotas/admin');
 const { exigirAdminPagina } = require('./auth');
+const store = require('./store');
 
 const app = express();
 
@@ -18,7 +19,7 @@ app.use(express.json({ limit: '20kb' }));
 
 // Rota de teste da API
 app.get('/api/status', (req, res) => {
-    res.json({ mensagem: 'Doce Encanto está funcionando!', status: 'online' });
+    res.json({ mensagem: 'Doce Encanto está funcionando!', status: 'online', armazenamento: store.modo() });
 });
 
 app.use('/api/admin', admin);
