@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Serviços | Admin Doce Encanto</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body class="admin" data-pagina="servicos">
+
+    <header>
+        <strong class="admin-marca">Doce Encanto · Admin</strong>
+        <nav>
+            <a href="/admin/dashboard.html">Resumo</a>
+            <a href="/admin/pedidos.html">Pedidos</a>
+            <a href="/admin/produtos.html">Produtos</a>
+            <a href="/admin/servicos.html" aria-current="page">Serviços</a>
+            <a href="/admin/contatos.html">Contatos</a>
+            <a href="#" data-sair>Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="titulo-pagina">Serviços</h1>
+        <p class="subtitulo">O que você cadastrar aqui aparece na página Serviços do site.</p>
+
+        <form id="form-servico" class="formulario" novalidate>
+            <h2 class="titulo-secao" id="titulo-form">Novo serviço</h2>
+            <input type="hidden" name="servicoId">
+            <label>Título <input type="text" name="titulo" maxlength="60" required></label>
+            <label>Etiqueta (opcional) <input type="text" name="etiqueta" maxlength="30" placeholder="Pedido online"></label>
+            <label>Descrição <textarea name="descricao" rows="3" maxlength="400" required></textarea></label>
+            <label>Ordem na página <input type="text" name="ordem" inputmode="numeric" maxlength="2" placeholder="1"></label>
+            <p class="dica">Números menores aparecem primeiro. Em branco = vai para o fim da lista.</p>
+            <label class="opcao"><input type="checkbox" name="ativo" checked> Aparece no site</label>
+            <p id="msg" class="aviso aviso-erro" role="alert" hidden></p>
+            <p id="msg-ok" class="aviso" role="status" hidden></p>
+            <div class="acoes">
+                <button class="btn" type="submit">Salvar</button>
+                <button class="btn btn-secundario" type="button" id="cancelar" hidden>Cancelar edição</button>
+            </div>
+        </form>
+
+        <h2 class="titulo-secao">Lista</h2>
+        <div id="lista-servicos"></div>
+    </main>
+
+    <dialog id="dialogo-excluir" class="dialogo" aria-labelledby="dialogo-titulo">
+        <form method="dialog">
+            <h2 class="titulo-secao" id="dialogo-titulo">Excluir serviço</h2>
+            <p id="dialogo-texto"></p>
+            <div class="acoes">
+                <button class="btn btn-secundario" value="cancelar" autofocus>Cancelar</button>
+                <button class="btn btn-perigo" value="excluir">Excluir definitivamente</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>

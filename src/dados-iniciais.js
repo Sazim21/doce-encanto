@@ -23,4 +23,15 @@ const config = {
     maxItensPorPedido: 30
 };
 
-module.exports = { SEM_FOTO, produtos, config };
+// Serviços da página "Serviços". São EXEMPLOS: edite, apague ou crie outros no painel (Admin → Serviços).
+const servicos = [
+    { id: 'encomenda-antecipada', etiqueta: 'Pedido online', titulo: 'Encomenda antecipada', descricao: 'Escolha seus doces pelo site e envie a encomenda com antecedência, sem filas.', ordem: 1, ativo: true },
+    { id: 'retirada-na-instituicao', etiqueta: 'Retirada presencial', titulo: 'Retirada na instituição', descricao: 'Retire seu pedido pessoalmente, no dia e no horário informados na hora de encomendar.', ordem: 2, ativo: true },
+    { id: 'pagamento-na-retirada', etiqueta: 'Pagamento', titulo: 'Pagamento na retirada', descricao: 'Pague em dinheiro ou por Pix somente no momento em que receber seus doces.', ordem: 3, ativo: true }
+];
+
+// Informações da página "Contato". Começa vazio: só aparece no site o que a equipe preencher no painel.
+// telefone e whatsapp ficam só com números (DDD + número); instagram fica sem o "@".
+const contato = { telefone: '', whatsapp: '', email: '', instagram: '', horario: '', local: '' };
+
+module.exports = { SEM_FOTO, produtos, config, servicos, contato };

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Serviços | Doce Encanto</title>
+
+    <link rel="icon" href="/images/logo-doce-encanto-transparente.png">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="/index.html" class="logo">
+            <img src="/images/logo-doce-encanto-transparente.png" alt="Doce Encanto - Doces que encantam">
+        </a>
+
+        <nav>
+            <a href="/index.html">Início</a>
+            <a href="/cardapio.html">Cardápio</a>
+            <a href="/servicos.html" aria-current="page">Serviços</a>
+            <a href="/sobre.html">Sobre nós</a>
+            <a href="/contato.html">Contato</a>
+            <a href="/carrinho.html">Carrinho <span class="badge" data-carrinho-contagem hidden>0</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="titulo-pagina">Serviços</h1>
+            <p class="subtitulo">Veja como a Doce Encanto atende as suas encomendas.</p>
+
+            <div id="servicos" class="grade-servicos" aria-live="polite">
+                <p class="aviso">Carregando os serviços...</p>
+            </div>
+
+            <p><a href="/cardapio.html" class="btn">Fazer uma encomenda</a></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Doce Encanto. Todos os direitos reservados.</p>
+        <p class="link-equipe"><a href="/admin/login.html">Área da equipe</a></p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/carrinho.js"></script>
+    <script src="/js/servicos.js"></script>
+</body>
+
+</html>

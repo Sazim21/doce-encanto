@@ -142,4 +142,92 @@ router.put('/produtos/:id', async (req, res) => {
     res.json(atualizado);
 });
 
+// ---------- Serviços ----------
+const texto = (v, max) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '');
+
+function validarServico(b = {}) {
+    const titulo = texto(b.titulo, 60);
+    const etiqueta = texto(b.etiqueta, 30);
+    const descricao = texto(b.descricao, 400);
+    const ordem = Number.isInteger(b.ordem) ? b.ordem : null;   // em branco = vai para o fim da lista
+    if (titulo.length < 2) return { erro: 'Informe o título do serviço.' };
+    if (descricao.length < 5) return { erro: 'Escreva a descrição do serviço.' };
+    if (ordem !== null && (ordem < 1 || ordem > 99)) return { erro: 'A ordem deve ser um número de 1 a 99.' };
+    return { dados: { titulo, etiqueta, descricao, ordem, ativo: b.ativo !== false } };
+}
+
+router.get('/servicos', async (req, res) => {
+    const lista = await store.obterServicos();
+    res.json(lista.slice().sort((a, b) => a.ordem - b.ordem));
+});
+
+router.post('/servicos', async (req, res) => {
+    const { erro, dados } = validarServico(req.body);
+    if (erro) return falha(res, erro);
+    const criado = await store.atualizar('servicos.json', iniciais.servicos, (lista) => {
+        const fim = Math.min(99, Math.max(0, ...lista.map((s) => s.ordem || 0)) + 1);
+        const novo = { id: criarId(dados.titulo, lista), ...dados, ordem: dados.ordem ?? fim };
+        lista.push(novo);
+        return novo;
+    });
+    res.status(201).json(criado);
+});
+
+router.put('/servicos/:id', async (req, res) => {
+    const { erro, dados } = validarServico(req.body);
+    if (erro) return falha(res, erro);
+    const atualizado = await store.atualizar('servicos.json', iniciais.servicos, (lista) => {
+        const s = lista.find((x) => x.id === req.params.id);
+        if (!s) return null;
+        Object.assign(s, dados, { ordem: dados.ordem ?? s.ordem });
+        return s;
+    });
+    if (!atualizado) return falha(res, 'Serviço não encontrado.', 404);
+    res.json(atualizado);
+});
+
+router.delete('/servicos/:id', async (req, res) => {
+    const removido = await store.atualizar('servicos.json', iniciais.servicos, (lista) => {
+        const posicao = lista.findIndex((x) => x.id === req.params.id);
+        if (posicao === -1) return null;
+        return lista.splice(posicao, 1)[0];
+    });
+    if (!removido) return falha(res, 'Serviço não encontrado.', 404);
+    res.json({ ok: true });
+});
+
+// ---------- Contato ----------
+function validarContato(b = {}) {
+    const dados = {};
+    for (const [campo, rotulo] of [['telefone', 'Telefone'], ['whatsapp', 'WhatsApp']]) {
+        let n = String(b[campo] || '').replace(/\D/g, '');
+        if ((n.length === 12 || n.length === 13) && n.startsWith('55')) n = n.slice(2);
+        if (n && (n.length < 10 || n.length > 11)) return { erro: `${rotulo} inválido. Use DDD + número, por exemplo (11) 91234-5678.` };
+        dados[campo] = n;
+    }
+    const email = texto(b.email, 120);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { erro: 'E-mail inválido. Exemplo: contato@exemplo.com.br' };
+    dados.email = email;
+
+    const instagram = texto(b.instagram, 31).replace(/^@/, '');
+    if (instagram && !/^[A-Za-z0-9._]{1,30}$/.test(instagram)) return { erro: 'Instagram inválido. Use só letras, números, ponto e sublinhado, por exemplo @doceencanto.' };
+    dados.instagram = instagram;
+
+    dados.horario = texto(b.horario, 100);
+    dados.local = texto(b.local, 120);
+    return { dados };
+}
+
+router.get('/contato', async (req, res) => res.json(await store.obterContato()));
+
+router.put('/contato', async (req, res) => {
+    const { erro, dados } = validarContato(req.body);
+    if (erro) return falha(res, erro);
+    const salvo = await store.atualizar('contato.json', iniciais.contato, (atual) => {
+        Object.assign(atual, dados);
+        return { ...atual };
+    });
+    res.json(salvo);
+});
+
 module.exports = router;

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Contatos | Admin Doce Encanto</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body class="admin" data-pagina="contatos">
+
+    <header>
+        <strong class="admin-marca">Doce Encanto · Admin</strong>
+        <nav>
+            <a href="/admin/dashboard.html">Resumo</a>
+            <a href="/admin/pedidos.html">Pedidos</a>
+            <a href="/admin/produtos.html">Produtos</a>
+            <a href="/admin/servicos.html">Serviços</a>
+            <a href="/admin/contatos.html" aria-current="page">Contatos</a>
+            <a href="#" data-sair>Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="titulo-pagina">Contatos</h1>
+        <p class="subtitulo">Estes dados aparecem na página Contato do site. Campo em branco não aparece.</p>
+
+        <form id="form-contato" class="formulario" novalidate>
+            <label>Telefone <input type="tel" name="telefone" inputmode="tel" maxlength="20" placeholder="(11) 91234-5678"></label>
+            <label>WhatsApp <input type="tel" name="whatsapp" inputmode="tel" maxlength="20" placeholder="(11) 91234-5678"></label>
+            <label>E-mail <input type="text" name="email" inputmode="email" autocomplete="off" maxlength="120" placeholder="contato@exemplo.com.br"></label>
+            <label>Instagram <input type="text" name="instagram" autocomplete="off" maxlength="31" placeholder="@doceencanto"></label>
+            <label>Horário de atendimento <input type="text" name="horario" maxlength="100" placeholder="Segunda a sexta, das 8h às 17h"></label>
+            <label>Local <input type="text" name="local" maxlength="120" placeholder="Retirada na instituição"></label>
+            <p id="msg" class="aviso aviso-erro" role="alert" hidden></p>
+            <p id="msg-ok" class="aviso" role="status" hidden></p>
+            <div class="acoes">
+                <button class="btn" type="submit">Salvar contatos</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>

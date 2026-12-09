@@ -25,6 +25,20 @@ router.get('/produtos', async (req, res) => {
         ({ id, nome, descricao, precoCentavos, categoria, imagem })));
 });
 
+// Serviços e contato: sempre dados novos (sem cache), para o que a equipe edita aparecer na hora.
+router.get('/servicos', async (req, res) => {
+    const todos = await store.obterServicos();
+    res.set('Cache-Control', 'no-store');
+    res.json(todos.filter((s) => s.ativo)
+        .sort((a, b) => a.ordem - b.ordem)
+        .map(({ id, etiqueta, titulo, descricao }) => ({ id, etiqueta, titulo, descricao })));
+});
+
+router.get('/contato', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json(await store.obterContato());
+});
+
 router.get('/retiradas', async (req, res) => {
     const cfg = await store.obterConfig();
     res.json({ local: cfg.local, opcoes: opcoes(cfg) });
