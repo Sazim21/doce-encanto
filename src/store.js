@@ -10,10 +10,41 @@ const pasta = () => process.env.DATA_DIR || path.join(__dirname, '..', 'data');
 
 // ---------- Modo banco de dados (PostgreSQL) ----------
 let pool = null;
+
+// Aceita o valor mesmo se vier com aspas, espaços ou com "DATABASE_URL=" na frente
+// (acontece ao copiar a linha do .env para o painel do Render).
+function urlDoBanco() {
+    return (process.env.DATABASE_URL || '').trim()
+        .replace(/^DATABASE_URL\s*=\s*/i, '')
+        .replace(/^["']+|["']+$/g, '')
+        .trim();
+}
+
+// Traduz o erro do banco em uma dica clara (sem mostrar a senha).
+function explicarErroBanco(e) {
+    let host = '?', usuario = '?';
+    try { const u = new URL(urlDoBanco()); host = u.hostname; usuario = decodeURIComponent(u.username); } catch { /* string inválida */ }
+    const texto = `${e.code || ''} ${e.message || ''}`;
+    let dica = 'Confira a DATABASE_URL no Render (Environment) e se o projeto do Supabase está ativo.';
+    if (host === '?' || /invalid url|invalid connection/i.test(texto)) {
+        dica = 'A DATABASE_URL está mal formada. Cole só a string (começa com postgresql://), sem aspas, e use uma senha do banco só com letras e números.';
+    } else if (/ENETUNREACH|EHOSTUNREACH/.test(texto) || (host.startsWith('db.') && host.endsWith('.supabase.co'))) {
+        dica = 'Parece a conexão DIRETA do Supabase (só IPv6), que o Render não alcança. Use Connect > Session pooler (o endereço termina em pooler.supabase.com).';
+    } else if (/ENOTFOUND|EAI_AGAIN/.test(texto)) {
+        dica = 'O endereço do servidor não foi encontrado. Confira a string e veja se o projeto do Supabase não está pausado (Restore project).';
+    } else if (/28P01|password authentication failed/i.test(texto)) {
+        dica = 'Senha do banco incorreta na DATABASE_URL. Redefina a senha em Supabase > Project Settings > Database e atualize a string.';
+    } else if (/tenant or user not found/i.test(texto)) {
+        dica = 'Usuário ou projeto não encontrado. Use a string exata do Session pooler (o usuário é postgres.CODIGO-DO-PROJETO) e confira se o projeto está ativo.';
+    } else if (/timeout|ETIMEDOUT/i.test(texto)) {
+        dica = 'Tempo esgotado ao conectar. Confira se o projeto do Supabase está ativo e se a string é a do Session pooler.';
+    }
+    return `Detalhe: ${texto.trim()}\nServidor tentado: ${host} (usuário: ${usuario})\nDica: ${dica}`;
+}
 let tabelaPronta = null;
 
 function banco() {
-    const url = process.env.DATABASE_URL;
+    const url = urlDoBanco();
     if (!url) return null;
     if (!pool) {
         const { Pool } = require('pg');
@@ -73,7 +104,7 @@ async function atualizarBanco(nome, padrao, alteracao) {
 
 // ---------- Modo arquivos ----------
 async function ler(nome, padrao) {
-    if (process.env.DATABASE_URL) return lerBanco(nome, padrao);
+    if (urlDoBanco()) return lerBanco(nome, padrao);
     try {
         return JSON.parse(await fs.readFile(path.join(pasta(), nome), 'utf8'));
     } catch (e) {
@@ -93,7 +124,7 @@ async function gravar(nome, dados) {
 // Fila: só uma alteração por vez, para dois pedidos simultâneos não se atropelarem.
 let fila = Promise.resolve();
 function atualizar(nome, padrao, alteracao) {
-    if (process.env.DATABASE_URL) return atualizarBanco(nome, padrao, alteracao);
+    if (urlDoBanco()) return atualizarBanco(nome, padrao, alteracao);
     const tarefa = fila.then(async () => {
         const dados = await ler(nome, padrao);
         const resultado = await alteracao(dados);
@@ -108,9 +139,10 @@ const PEDIDOS_VAZIO = { ultimo: 0, pedidos: [] };
 
 module.exports = {
     atualizar,
-    modo: () => (process.env.DATABASE_URL ? 'banco' : 'arquivos'),
+    modo: () => (urlDoBanco() ? 'banco' : 'arquivos'),
+    explicarErroBanco,
     // Confere a conexão ao ligar o servidor (cria a tabela se preciso)
-    async iniciar() { if (process.env.DATABASE_URL) await garantirTabela(); },
+    async iniciar() { if (urlDoBanco()) await garantirTabela(); },
     async encerrar() { if (pool) { await pool.end(); pool = null; tabelaPronta = null; } },
     PEDIDOS_VAZIO,
     obterProdutos: () => ler('produtos.json', iniciais.produtos),

@@ -3,6 +3,11 @@ require('dotenv').config({ quiet: true });   // lê o arquivo .env (senha do adm
 const app = require('./src/app');
 const store = require('./src/store');
 
+// Remove aspas/espaços sobrando se as senhas foram coladas assim no painel do Render
+for (const chave of ['ADMIN_SENHA', 'SESSAO_SEGREDO']) {
+    if (process.env[chave]) process.env[chave] = process.env[chave].trim().replace(/^["']+|["']+$/g, '');
+}
+
 // Em hospedagens como o Render, a porta vem da variável de ambiente PORT.
 // No seu computador, usa a 3000.
 const PORT = process.env.PORT || 3000;
@@ -21,6 +26,7 @@ store.iniciar()
         });
     })
     .catch((erro) => {
-        console.error('Não foi possível conectar ao banco de dados:', erro.message);
+        console.error('Não foi possível conectar ao banco de dados.');
+        console.error(store.explicarErroBanco(erro));
         process.exit(1);
     });

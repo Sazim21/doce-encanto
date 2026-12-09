@@ -57,3 +57,10 @@ Dica: use uma senha de banco só com letras e números, para não precisar codif
 - `src/rotas/publico.js` (cardápio, retiradas, pedidos) · `src/rotas/admin.js` (painel)
 - `src/store.js` (banco PostgreSQL ou arquivos JSON) · `src/auth.js` (login) · `src/retiradas.js` (datas)
 - `public/` páginas, CSS, JS e imagens · `public/css/style.css` tem as cores do logo nas variáveis do topo
+
+## Se o deploy no Render falhar ("Exited with status 1")
+
+Abra **Logs** do serviço e procure o bloco "Não foi possível conectar ao banco de dados". Ele mostra
+o detalhe do erro, o servidor tentado (sem a senha) e uma dica. Causas mais comuns: string da conexão
+direta em vez da *Session pooler*, senha do banco diferente da que está na `DATABASE_URL`, projeto do
+Supabase pausado, ou valor colado no Render com aspas ou com `DATABASE_URL=` na frente.
