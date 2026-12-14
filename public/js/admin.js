@@ -15,15 +15,26 @@
         });
     }
 
-    function mostrarMsg(texto) {
-        const m = document.getElementById('msg');
+    // Janela de confirmação antes de excluir (usada em Pedidos e Serviços)
+    function confirmarExclusao(texto) {
+        return new Promise((resolve) => {
+            const d = document.getElementById('dialogo-excluir');
+            document.getElementById('dialogo-texto').textContent = texto;
+            d.returnValue = '';
+            d.addEventListener('close', () => resolve(d.returnValue === 'excluir'), { once: true });
+            d.showModal();
+        });
+    }
+
+    function mostrarOk(texto) {
+        const m = document.getElementById('ok');
         if (!m) return;
         m.textContent = texto || '';
         m.hidden = !texto;
     }
 
-    function mostrarOk(texto) {
-        const m = document.getElementById('msg-ok');
+    function mostrarMsg(texto) {
+        const m = document.getElementById('msg');
         if (!m) return;
         m.textContent = texto || '';
         m.hidden = !texto;
@@ -72,18 +83,6 @@
         const fStatus = document.getElementById('filtro-status');
         const fData = document.getElementById('filtro-data');
 
-        // Janela de confirmação antes de excluir
-        function confirmarExclusao(p) {
-            return new Promise((resolve) => {
-                const d = document.getElementById('dialogo-excluir');
-                document.getElementById('dialogo-texto').textContent =
-                    `Excluir o pedido ${p.numero} de ${p.cliente.nome}? Esta ação não pode ser desfeita.`;
-                d.returnValue = '';
-                d.addEventListener('close', () => resolve(d.returnValue === 'excluir'), { once: true });
-                d.showModal();
-            });
-        }
-
         function cartaoPedido(p) {
             const tel = p.cliente.telefone;
             const selecao = el('select', { 'aria-label': `Status do pedido ${p.numero}` },
@@ -114,7 +113,7 @@
                         type: 'button', class: 'btn btn-perigo btn-pequeno', text: 'Excluir',
                         'aria-label': `Excluir o pedido ${p.numero}`,
                         onclick: async () => {
-                            if (!(await confirmarExclusao(p))) return;
+                            if (!(await confirmarExclusao(`Excluir o pedido ${p.numero} de ${p.cliente.nome}? Esta ação não pode ser desfeita.`))) return;
                             mostrarMsg('');
                             try { await api(`/api/admin/pedidos/${p.id}`, { method: 'DELETE' }); await carregar(); }
                             catch (erro) { mostrarMsg(erro.message); }
@@ -215,74 +214,53 @@
 
         function editar(s) {
             f.servicoId.value = s.id;
-            f.etiqueta.value = s.etiqueta || '';
             f.titulo.value = s.titulo;
             f.descricao.value = s.descricao;
-            f.ordem.value = s.ordem;
+            f.icone.value = s.icone || '';
             f.ativo.checked = s.ativo;
             document.getElementById('titulo-form').textContent = `Editando: ${s.titulo}`;
             cancelar.hidden = false;
-            mostrarMsg('');
             mostrarOk('');
             f.scrollIntoView({ behavior: 'smooth' });
         }
 
-        function confirmarExclusao(s) {
-            return new Promise((resolve) => {
-                const d = document.getElementById('dialogo-excluir');
-                document.getElementById('dialogo-texto').textContent =
-                    `Excluir o serviço "${s.titulo}"? Ele deixa de aparecer no site e a ação não pode ser desfeita.`;
-                d.returnValue = '';
-                d.addEventListener('close', () => resolve(d.returnValue === 'excluir'), { once: true });
-                d.showModal();
-            });
+        async function acao(promessa, textoOk) {
+            mostrarMsg('');
+            try { await promessa; if (textoOk) mostrarOk(textoOk); await carregar(); }
+            catch (e) { mostrarOk(''); mostrarMsg(e.message); }
         }
 
         async function carregar() {
             const dados = await api('/api/admin/servicos');
-            lista.replaceChildren(...(dados.length
-                ? dados.map((s) => el('div', { class: `cartao-admin linha-produto${s.ativo ? '' : ' inativo'}` },
-                    el('div', {},
-                        el('strong', { text: s.titulo }),
-                        el('div', { text: `${s.etiqueta ? s.etiqueta + ' · ' : ''}ordem ${s.ordem}${s.ativo ? '' : ' · oculto'}` }),
-                        el('div', { class: 'dica', text: s.descricao })),
-                    el('button', { class: 'btn btn-secundario btn-pequeno', type: 'button', text: 'Editar', onclick: () => editar(s) }),
-                    el('button', {
-                        class: 'btn btn-perigo btn-pequeno', type: 'button', text: 'Excluir',
-                        'aria-label': `Excluir o serviço ${s.titulo}`,
+            lista.replaceChildren(...(dados.length ? dados.map((s, i) => el('div', { class: `cartao-admin linha-servico${s.ativo ? '' : ' inativo'}` },
+                el('span', { class: 'icone-servico', 'aria-hidden': 'true', text: s.icone || '✨' }),
+                el('div', { class: 'texto-servico' },
+                    el('strong', { text: s.titulo + (s.ativo ? '' : ' (oculto)') }),
+                    el('div', { text: s.descricao })),
+                el('div', { class: 'acoes-linha' },
+                    el('button', { type: 'button', class: 'btn btn-secundario btn-pequeno', text: '↑', 'aria-label': `Subir ${s.titulo}`, disabled: i === 0,
+                        onclick: () => acao(enviar(`/api/admin/servicos/${encodeURIComponent(s.id)}/mover`, { direcao: 'cima' }, 'PATCH')) }),
+                    el('button', { type: 'button', class: 'btn btn-secundario btn-pequeno', text: '↓', 'aria-label': `Descer ${s.titulo}`, disabled: i === dados.length - 1,
+                        onclick: () => acao(enviar(`/api/admin/servicos/${encodeURIComponent(s.id)}/mover`, { direcao: 'baixo' }, 'PATCH')) }),
+                    el('button', { type: 'button', class: 'btn btn-secundario btn-pequeno', text: 'Editar', onclick: () => editar(s) }),
+                    el('button', { type: 'button', class: 'btn btn-perigo btn-pequeno', text: 'Excluir', 'aria-label': `Excluir ${s.titulo}`,
                         onclick: async () => {
-                            if (!(await confirmarExclusao(s))) return;
-                            mostrarMsg('');
-                            try {
-                                await api(`/api/admin/servicos/${encodeURIComponent(s.id)}`, { method: 'DELETE' });
-                                if (f.servicoId.value === s.id) limparForm();
-                                mostrarOk('Serviço excluído.');
-                                await carregar();
-                            } catch (erro) { mostrarMsg(erro.message); }
-                        }
-                    })))
-                : [el('p', { class: 'aviso', text: 'Nenhum serviço cadastrado. A página Serviços fica sem cartões até você criar um.' })]));
+                            if (!(await confirmarExclusao(`Excluir o serviço "${s.titulo}"? Ele deixa de aparecer no site e não dá para desfazer.`))) return;
+                            if (f.servicoId.value === s.id) limparForm();
+                            acao(api(`/api/admin/servicos/${encodeURIComponent(s.id)}`, { method: 'DELETE' }), 'Serviço excluído.');
+                        } }))
+            )) : [el('p', { class: 'aviso', text: 'Nenhum serviço cadastrado. Use o formulário acima para criar o primeiro.' })]));
         }
 
         f.addEventListener('submit', async (e) => {
             e.preventDefault();
-            mostrarMsg('');
-            mostrarOk('');
-            const textoOrdem = f.ordem.value.trim();
-            const ordem = textoOrdem ? Number(textoOrdem) : null;
-            if (ordem !== null && (!Number.isInteger(ordem) || ordem < 1 || ordem > 99)) {
-                return mostrarMsg('A ordem deve ser um número inteiro de 1 a 99 (ou deixe em branco).');
-            }
-            const corpo = {
-                etiqueta: f.etiqueta.value, titulo: f.titulo.value, descricao: f.descricao.value,
-                ordem, ativo: f.ativo.checked
-            };
+            mostrarMsg(''); mostrarOk('');
+            const corpo = { titulo: f.titulo.value, descricao: f.descricao.value, icone: f.icone.value, ativo: f.ativo.checked };
             try {
-                const editando = f.servicoId.value;
-                if (editando) await enviar(`/api/admin/servicos/${encodeURIComponent(editando)}`, corpo, 'PUT');
+                if (f.servicoId.value) await enviar(`/api/admin/servicos/${encodeURIComponent(f.servicoId.value)}`, corpo, 'PUT');
                 else await enviar('/api/admin/servicos', corpo);
                 limparForm();
-                mostrarOk(editando ? 'Serviço atualizado. Já aparece no site.' : 'Serviço criado. Já aparece no site.');
+                mostrarOk('Serviço salvo! Já aparece na página Serviços.');
                 await carregar();
             } catch (erro) { mostrarMsg(erro.message); }
         });
@@ -290,36 +268,55 @@
         carregar();
     }
 
-    // ---------- Contatos ----------
-    async function contatos() {
+    // ---------- Contato ----------
+    async function contato() {
         await exigirSessao();
         const f = document.getElementById('form-contato');
+        const extras = document.getElementById('extras');
 
-        function preencher(c) {
-            f.elements.telefone.value = Loja.formatarTelefone(c.telefone);
-            f.elements.whatsapp.value = Loja.formatarTelefone(c.whatsapp);
-            f.elements.email.value = c.email || '';
-            f.elements.instagram.value = c.instagram ? '@' + c.instagram : '';
-            f.elements.horario.value = c.horario || '';
-            f.elements.local.value = c.local || '';
+        function linhaExtra(rotulo = '', valor = '') {
+            const linha = el('div', { class: 'linha-extra' },
+                el('input', { type: 'text', placeholder: 'Nome (ex.: Instagram)', maxlength: 40, 'aria-label': 'Nome da informação' }),
+                el('input', { type: 'text', placeholder: 'Valor (ex.: @doceencanto)', maxlength: 200, 'aria-label': 'Valor da informação' }),
+                el('button', { type: 'button', class: 'btn btn-secundario btn-pequeno', text: 'Remover', onclick: () => linha.remove() }));
+            linha.children[0].value = rotulo;
+            linha.children[1].value = valor;
+            return linha;
         }
 
-        preencher(await api('/api/admin/contato'));
+        const dados = await api('/api/admin/contato');
+        f.telefone.value = Loja.telefone(dados.telefone);
+        f.whatsapp.value = Loja.telefone(dados.whatsapp);
+        f.email.value = dados.email;
+        f.endereco.value = dados.endereco;
+        f.horario.value = dados.horario;
+        extras.replaceChildren(...(dados.extras || []).map((x) => linhaExtra(x.rotulo, x.valor)));
+
+        document.getElementById('add-extra').addEventListener('click', () => {
+            if (extras.children.length >= 10) return mostrarMsg('No máximo 10 informações extras.');
+            extras.append(linhaExtra());
+        });
 
         f.addEventListener('submit', async (e) => {
             e.preventDefault();
-            mostrarMsg('');
-            mostrarOk('');
-            const corpo = Object.fromEntries(['telefone', 'whatsapp', 'email', 'instagram', 'horario', 'local']
-                .map((k) => [k, f.elements[k].value]));
+            mostrarMsg(''); mostrarOk('');
+            const corpo = {
+                telefone: f.telefone.value, whatsapp: f.whatsapp.value, email: f.email.value,
+                endereco: f.endereco.value, horario: f.horario.value,
+                extras: [...extras.children].map((l) => ({ rotulo: l.children[0].value, valor: l.children[1].value }))
+            };
             try {
-                preencher(await enviar('/api/admin/contato', corpo, 'PUT'));
-                mostrarOk('Contatos salvos. Já aparecem na página Contato do site.');
+                const salvo = await enviar('/api/admin/contato', corpo, 'PUT');
+                f.telefone.value = Loja.telefone(salvo.telefone);
+                f.whatsapp.value = Loja.telefone(salvo.whatsapp);
+                f.email.value = salvo.email;
+                extras.replaceChildren(...salvo.extras.map((x) => linhaExtra(x.rotulo, x.valor)));
+                mostrarOk('Contato salvo! Já aparece na página Contato.');
             } catch (erro) { mostrarMsg(erro.message); }
         });
     }
 
-    const paginas = { login, dashboard, pedidos, produtos, servicos, contatos };
+    const paginas = { login, dashboard, pedidos, produtos, servicos, contato };
     const atual = paginas[document.body.dataset.pagina];
     if (atual) Promise.resolve().then(atual).catch((e) => { console.error(e); mostrarMsg(e.message); });
 })();

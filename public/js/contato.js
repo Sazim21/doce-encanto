@@ -1,43 +1,28 @@
-// Página de contato: mostra os canais cadastrados no painel. O que estiver em branco não aparece.
+// Página Contato: telefone, WhatsApp, e-mail etc. vêm do painel admin (Admin > Contato).
 (async () => {
-    const { el, api, formatarTelefone } = Loja;
-    const area = document.getElementById('canais');
+    const { el, api, telefone } = Loja;
+    const area = document.getElementById('contatos');
     if (!area) return;
 
-    const soNumeros = (v) => String(v || '').replace(/\D/g, '');
-
-    function cartao(rotulo, titulo, acao) {
-        return el('article', { class: 'cartao-servico' },
-            el('span', { class: 'etiqueta', text: rotulo }),
-            el('h3', { text: titulo }),
-            acao || null
-        );
-    }
+    const cartao = (icone, rotulo, conteudo) =>
+        el('div', { class: 'cartao-contato' },
+            el('span', { class: 'icone-servico', 'aria-hidden': 'true', text: icone }),
+            el('div', {}, el('strong', { text: rotulo }), el('div', { class: 'valor-contato' }, conteudo)));
 
     try {
         const c = await api('/api/contato');
         const cartoes = [];
-
-        const tel = soNumeros(c.telefone);
-        if (tel) cartoes.push(cartao('Telefone', formatarTelefone(tel),
-            el('a', { class: 'btn btn-secundario btn-pequeno', href: `tel:+55${tel}`, text: 'Ligar' })));
-
-        const zap = soNumeros(c.whatsapp);
-        if (zap) cartoes.push(cartao('WhatsApp', formatarTelefone(zap),
-            el('a', { class: 'btn btn-pequeno', href: `https://wa.me/55${zap}`, target: '_blank', rel: 'noopener', text: 'Conversar no WhatsApp' })));
-
-        if (c.email) cartoes.push(cartao('E-mail', c.email,
-            el('a', { class: 'btn btn-secundario btn-pequeno', href: `mailto:${c.email}`, text: 'Enviar e-mail' })));
-
-        if (c.instagram) cartoes.push(cartao('Instagram', `@${c.instagram}`,
-            el('a', { class: 'btn btn-secundario btn-pequeno', href: `https://www.instagram.com/${encodeURIComponent(c.instagram)}/`, target: '_blank', rel: 'noopener', text: 'Ver perfil' })));
-
-        if (c.horario) cartoes.push(cartao('Horário de atendimento', c.horario));
-        if (c.local) cartoes.push(cartao('Local', c.local));
-
-        if (cartoes.length) {
-            area.replaceChildren(...cartoes);
-            area.hidden = false;
+        if (c.telefone) cartoes.push(cartao('📞', 'Telefone', el('a', { href: `tel:+55${c.telefone}`, text: telefone(c.telefone) })));
+        if (c.whatsapp) cartoes.push(cartao('💬', 'WhatsApp', el('a', { href: `https://wa.me/55${c.whatsapp}`, target: '_blank', rel: 'noopener', text: telefone(c.whatsapp) })));
+        if (c.email) cartoes.push(cartao('✉️', 'E-mail', el('a', { href: `mailto:${c.email}`, text: c.email })));
+        if (c.endereco) cartoes.push(cartao('📍', 'Endereço', c.endereco));
+        if (c.horario) cartoes.push(cartao('🕘', 'Horário', c.horario));
+        for (const x of c.extras || []) {
+            const link = /^https:\/\/\S+$/.test(x.valor);
+            cartoes.push(cartao('🔗', x.rotulo, link ? el('a', { href: x.valor, target: '_blank', rel: 'noopener', text: x.valor }) : x.valor));
         }
-    } catch { /* se falhar, a página continua só com o texto */ }
+        area.replaceChildren(...(cartoes.length ? cartoes : [el('p', { class: 'aviso', text: 'As informações de contato serão divulgadas em breve.' })]));
+    } catch {
+        area.replaceChildren(el('p', { class: 'aviso aviso-erro', text: 'Não foi possível carregar as informações de contato.' }));
+    }
 })();

@@ -86,3 +86,25 @@ button.btn-perigo { background: #b3261e; color: var(--cor-branco); border: 0; }
 .dialogo .titulo-secao { margin-top: 0; }
 
 .login-caixa .voltar { margin-top: 20px; font-size: 14px; }
+
+/* Serviços e contato no admin */
+.aviso-ok { border-color: #2e7d32; background: #edf7ee; color: #1b5e20; }
+.linha-servico { flex-direction: row; align-items: center; gap: 14px; }
+.linha-servico .texto-servico { flex: 1; line-height: 1.5; }
+.linha-servico.inativo { opacity: 0.6; }
+.acoes-linha { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.extras { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.linha-extra { display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 8px; align-items: center; }
+.linha-extra input { font: inherit; padding: 10px 12px; border: 1px solid #cdb7a0; border-radius: 8px; background: var(--cor-branco); color: var(--cor-texto); min-width: 0; }
+.formulario input[type='email'] { font: inherit; font-weight: normal; padding: 11px 12px; border: 1px solid #cdb7a0; border-radius: 8px; background: var(--cor-branco); color: var(--cor-texto); }
+.btn-secundario:disabled { opacity: 0.4; }
+
+@media (max-width: 700px) {
+    .linha-servico { flex-wrap: wrap; }
+    .acoes-linha { width: 100%; justify-content: flex-start; }
+    .linha-extra { grid-template-columns: 1fr; }
+}
+
+/* O painel não usa a transição animada entre páginas (só o site público) */
+@view-transition { navigation: none; }
+#add-extra { align-self: flex-start; }

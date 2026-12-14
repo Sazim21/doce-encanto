@@ -148,10 +148,7 @@ module.exports = {
     obterProdutos: () => ler('produtos.json', iniciais.produtos),
     obterPedidos: () => ler('pedidos.json', PEDIDOS_VAZIO),
     obterServicos: () => ler('servicos.json', iniciais.servicos),
-    async obterContato() {
-        const salvo = await ler('contato.json', {});
-        return { ...iniciais.contato, ...salvo };
-    },
+    obterContato: () => ler('contato.json', iniciais.contato),
     async obterConfig() {
         const salvo = await ler('config.json', {});
         const base = iniciais.config;

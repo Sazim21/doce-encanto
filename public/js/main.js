@@ -39,11 +39,11 @@ const Loja = {
     },
 
     // 11912345678 -> (11) 91234-5678
-    formatarTelefone(digitos) {
-        const n = String(digitos || '').replace(/\D/g, '');
-        if (n.length === 11) return `(${n.slice(0, 2)}) ${n.slice(2, 7)}-${n.slice(7)}`;
-        if (n.length === 10) return `(${n.slice(0, 2)}) ${n.slice(2, 6)}-${n.slice(6)}`;
-        return n;
+    telefone(valor) {
+        const d = String(valor || '').replace(/\D/g, '');
+        if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+        if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+        return d;
     },
 
     semFoto: '/images/produtos/sem-foto.svg'

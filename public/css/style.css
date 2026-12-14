@@ -371,37 +371,63 @@ button.btn-secundario { border: 2px solid var(--cor-ameixa); }
 .link-equipe a { color: var(--cor-marrom); opacity: 0.8; }
 .link-equipe a:hover { opacity: 1; }
 
-/* Serviços e canais de contato (páginas públicas) */
-.grade-servicos {
+/* Serviços e contatos */
+.grade-servicos,
+.grade-contatos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 20px;
-    margin: 22px 0 28px;
+    margin: 20px 0;
 }
 
-.grade-servicos[hidden] { display: none; }
-.grade-servicos > .aviso { grid-column: 1 / -1; margin: 0; }
-
-.cartao-servico {
+.cartao-servico,
+.cartao-contato {
     background: var(--cor-branco);
     border: 1px solid #f0e2d0;
     border-radius: 14px;
-    padding: 18px 20px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.cartao-servico h3 { font-family: var(--fonte-titulo); color: var(--cor-marrom); overflow-wrap: anywhere; }
-.cartao-servico p { line-height: 1.6; font-size: 15px; margin: 0; }
-.cartao-servico .btn { margin-top: auto; }
+.cartao-contato { flex-direction: row; align-items: center; gap: 16px; padding: 16px 18px; }
 
-.etiqueta {
+.cartao-servico:hover,
+.cartao-contato:hover,
+.cartao-produto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(74, 46, 27, 0.12);
+}
+
+.cartao-produto { transition: transform 0.2s, box-shadow 0.2s; }
+
+.cartao-servico h2 { font-family: var(--fonte-titulo); color: var(--cor-marrom); font-size: 20px; }
+.cartao-servico p { line-height: 1.6; }
+
+.icone-servico {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
     background: var(--cor-creme);
-    color: var(--cor-marrom);
-    border-radius: 999px;
-    padding: 2px 10px;
-    font-size: 13px;
-    font-weight: bold;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+}
+
+.valor-contato { margin-top: 4px; line-height: 1.5; overflow-wrap: anywhere; }
+.texto-largo { max-width: 1000px; }
+.chamada { margin-top: 28px; }
+
+/* Troca de página com transição suave (navegadores compatíveis; nos demais, nada muda) */
+@view-transition { navigation: auto; }
+header { view-transition-name: cabecalho; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.25s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cartao-servico, .cartao-contato, .cartao-produto { transition: none; }
+    .cartao-servico:hover, .cartao-contato:hover, .cartao-produto:hover { transform: none; }
 }

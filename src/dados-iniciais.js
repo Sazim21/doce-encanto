@@ -12,6 +12,16 @@ const produtos = [
     { id: 'bolo-de-ninho-no-pote', nome: 'Bolo de ninho no pote', descricao: 'Bolo macio com creme de leite ninho, servido no potinho.', precoCentavos: 1200, categoria: 'Bolos', imagem: SEM_FOTO, ativo: true }
 ];
 
+// Serviços exibidos na página "Serviços". Podem ser editados no painel admin.
+const servicos = [
+    { id: 'encomendas-pelo-site', titulo: 'Encomendas pelo site', descricao: 'Escolha seus doces no cardápio, monte o carrinho e faça a encomenda com antecedência, de onde estiver.', icone: '🛒', ativo: true },
+    { id: 'retirada-na-instituicao', titulo: 'Retirada na instituição', descricao: 'Retire seu pedido pessoalmente, no dia e no horário de retirada escolhidos na encomenda.', icone: '📍', ativo: true },
+    { id: 'pagamento-na-retirada', titulo: 'Pagamento na retirada', descricao: 'Pague em dinheiro ou por Pix na hora de receber o pedido, sem cobrança antecipada.', icone: '💳', ativo: true }
+];
+
+// Informações da página "Contato". Começa vazio: preencha pelo painel admin (Admin → Contato).
+const contato = { telefone: '', whatsapp: '', email: '', endereco: '', horario: '', extras: [] };
+
 // Regras de retirada. Podem ser sobrescritas criando o arquivo data/config.json.
 const config = {
     local: 'Na instituição (local a confirmar)',
@@ -23,15 +33,4 @@ const config = {
     maxItensPorPedido: 30
 };
 
-// Serviços da página "Serviços". São EXEMPLOS: edite, apague ou crie outros no painel (Admin → Serviços).
-const servicos = [
-    { id: 'encomenda-antecipada', etiqueta: 'Pedido online', titulo: 'Encomenda antecipada', descricao: 'Escolha seus doces pelo site e envie a encomenda com antecedência, sem filas.', ordem: 1, ativo: true },
-    { id: 'retirada-na-instituicao', etiqueta: 'Retirada presencial', titulo: 'Retirada na instituição', descricao: 'Retire seu pedido pessoalmente, no dia e no horário informados na hora de encomendar.', ordem: 2, ativo: true },
-    { id: 'pagamento-na-retirada', etiqueta: 'Pagamento', titulo: 'Pagamento na retirada', descricao: 'Pague em dinheiro ou por Pix somente no momento em que receber seus doces.', ordem: 3, ativo: true }
-];
-
-// Informações da página "Contato". Começa vazio: só aparece no site o que a equipe preencher no painel.
-// telefone e whatsapp ficam só com números (DDD + número); instagram fica sem o "@".
-const contato = { telefone: '', whatsapp: '', email: '', instagram: '', horario: '', local: '' };
-
-module.exports = { SEM_FOTO, produtos, config, servicos, contato };
+module.exports = { SEM_FOTO, produtos, servicos, contato, config };

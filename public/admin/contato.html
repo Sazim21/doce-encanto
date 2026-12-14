@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Contato | Admin Doce Encanto</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body class="admin" data-pagina="contato">
+
+    <header>
+        <strong class="admin-marca">Doce Encanto · Admin</strong>
+        <nav>
+            <a href="/admin/dashboard.html">Resumo</a>
+            <a href="/admin/pedidos.html">Pedidos</a>
+            <a href="/admin/produtos.html">Produtos</a>
+            <a href="/admin/servicos.html">Serviços</a>
+            <a href="/admin/contato.html" aria-current="page">Contato</a>
+            <a href="#" data-sair>Sair</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="titulo-pagina">Contato</h1>
+        <p class="subtitulo">Estas informações aparecem na página pública <a href="/contato.html" target="_blank" rel="noopener">Contato</a>. Campos em branco não aparecem.</p>
+
+        <form id="form-contato" class="formulario" novalidate>
+            <label>Telefone <input type="tel" name="telefone" inputmode="tel" placeholder="(11) 3456-7890" maxlength="20"></label>
+            <label>WhatsApp <input type="tel" name="whatsapp" inputmode="tel" placeholder="(11) 91234-5678" maxlength="20"></label>
+            <label>E-mail <input type="email" name="email" maxlength="120" placeholder="contato@exemplo.com"></label>
+            <label>Endereço <input type="text" name="endereco" maxlength="200"></label>
+            <label>Horário de atendimento <input type="text" name="horario" maxlength="120" placeholder="Quartas, das 09:45 às 10:15"></label>
+
+            <fieldset>
+                <legend>Outras informações</legend>
+                <p class="dica">Ex.: Instagram, site, observações. Endereços que começam com https:// viram links.</p>
+                <div id="extras" class="extras"></div>
+                <button class="btn btn-secundario btn-pequeno" type="button" id="add-extra">+ Adicionar informação</button>
+            </fieldset>
+
+            <p id="msg" class="aviso aviso-erro" role="alert" hidden></p>
+            <p id="ok" class="aviso aviso-ok" role="status" hidden></p>
+            <div class="acoes"><button class="btn" type="submit">Salvar contato</button></div>
+        </form>
+    </main>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>

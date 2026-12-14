@@ -20,26 +20,25 @@
             <a href="/admin/pedidos.html">Pedidos</a>
             <a href="/admin/produtos.html">Produtos</a>
             <a href="/admin/servicos.html" aria-current="page">Serviços</a>
-            <a href="/admin/contatos.html">Contatos</a>
+            <a href="/admin/contato.html">Contato</a>
             <a href="#" data-sair>Sair</a>
         </nav>
     </header>
 
     <main class="container">
         <h1 class="titulo-pagina">Serviços</h1>
-        <p class="subtitulo">O que você cadastrar aqui aparece na página Serviços do site.</p>
+        <p class="subtitulo">Os serviços ativos aparecem na página pública <a href="/servicos.html" target="_blank" rel="noopener">Serviços</a>, na ordem desta lista.</p>
 
         <form id="form-servico" class="formulario" novalidate>
             <h2 class="titulo-secao" id="titulo-form">Novo serviço</h2>
             <input type="hidden" name="servicoId">
             <label>Título <input type="text" name="titulo" maxlength="60" required></label>
-            <label>Etiqueta (opcional) <input type="text" name="etiqueta" maxlength="30" placeholder="Pedido online"></label>
             <label>Descrição <textarea name="descricao" rows="3" maxlength="400" required></textarea></label>
-            <label>Ordem na página <input type="text" name="ordem" inputmode="numeric" maxlength="2" placeholder="1"></label>
-            <p class="dica">Números menores aparecem primeiro. Em branco = vai para o fim da lista.</p>
-            <label class="opcao"><input type="checkbox" name="ativo" checked> Aparece no site</label>
+            <label>Ícone (emoji, opcional) <input type="text" name="icone" maxlength="8" placeholder="🛒"></label>
+            <p class="dica">No Windows, tecle <code>Windows + .</code> para abrir a lista de emojis.</p>
+            <label class="opcao"><input type="checkbox" name="ativo" checked> Aparece na página Serviços</label>
             <p id="msg" class="aviso aviso-erro" role="alert" hidden></p>
-            <p id="msg-ok" class="aviso" role="status" hidden></p>
+            <p id="ok" class="aviso aviso-ok" role="status" hidden></p>
             <div class="acoes">
                 <button class="btn" type="submit">Salvar</button>
                 <button class="btn btn-secundario" type="button" id="cancelar" hidden>Cancelar edição</button>
@@ -52,7 +51,7 @@
 
     <dialog id="dialogo-excluir" class="dialogo" aria-labelledby="dialogo-titulo">
         <form method="dialog">
-            <h2 class="titulo-secao" id="dialogo-titulo">Excluir serviço</h2>
+            <h2 class="titulo-secao" id="dialogo-titulo">Excluir</h2>
             <p id="dialogo-texto"></p>
             <div class="acoes">
                 <button class="btn btn-secundario" value="cancelar" autofocus>Cancelar</button>

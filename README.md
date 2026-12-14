@@ -20,6 +20,9 @@ npm run dev              # reinicia sozinho ao salvar (ou: npm start)
 
 - **Cardápio:** os produtos vêm de `/api/produtos`. Edite pelo painel (Admin → Produtos).
   Enquanto não houver produtos salvos, aparecem os **produtos de exemplo** de `src/dados-iniciais.js`.
+- **Serviços e Contato:** a página pública *Serviços* e os cartões da página *Contato* vêm do banco e são
+  editados em **Admin → Serviços** (cadastrar, editar, ocultar, reordenar e excluir) e **Admin → Contato**
+  (telefone, WhatsApp, e-mail, endereço, horário e informações extras). Salvou, já aparece no site.
 - **Fotos:** coloque o arquivo em `public/images/produtos/` e informe `/images/produtos/arquivo.jpg` no painel.
 - **Retirada:** dias e horários ficam em `src/dados-iniciais.js` (`config`): hoje, quartas das 09:45 às 10:15,
   com encomendas fechando na véspera às 18h. Ajuste lá (dia da semana, horário, local, prazo).

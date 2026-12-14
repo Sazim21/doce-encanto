@@ -129,6 +129,66 @@ test('admin cria, edita e oculta produtos', async () => {
     assert.ok(!publicos.some((p) => p.id === 'torta-de-limao'));
 });
 
+test('serviços: página pública, cadastro, edição, ordem e exclusão', async () => {
+    const h = { Cookie: cookie };
+    const publicos = await (await chamar('/api/servicos')).json();
+    assert.equal(publicos.length, 3);
+    assert.equal((await chamar('/api/admin/servicos')).status, 401);
+
+    const corpo = { titulo: 'Doces para eventos', descricao: 'Encomendas maiores para eventos da instituição.', icone: '🎉', ativo: true };
+    assert.equal((await chamar('/api/admin/servicos', { corpo: { ...corpo, titulo: 'A' }, headers: h })).status, 400);
+    assert.equal((await chamar('/api/admin/servicos', { corpo: { ...corpo, descricao: '' }, headers: h })).status, 400);
+    assert.equal((await chamar('/api/admin/servicos', { corpo: { ...corpo, icone: 'abcdefgh' }, headers: h })).status, 400);
+
+    const criado = await (await chamar('/api/admin/servicos', { corpo, headers: h })).json();
+    assert.equal(criado.id, 'doces-para-eventos');
+    let lista = await (await chamar('/api/servicos')).json();
+    assert.equal(lista.at(-1).titulo, 'Doces para eventos');
+
+    await chamar('/api/admin/servicos/doces-para-eventos/mover', { metodo: 'PATCH', corpo: { direcao: 'cima' }, headers: h });
+    lista = await (await chamar('/api/servicos')).json();
+    assert.equal(lista[2].id, 'doces-para-eventos');
+    assert.equal((await chamar('/api/admin/servicos/doces-para-eventos/mover', { metodo: 'PATCH', corpo: { direcao: 'lado' }, headers: h })).status, 400);
+
+    await chamar('/api/admin/servicos/doces-para-eventos', { metodo: 'PUT', corpo: { ...corpo, descricao: 'Texto novo para o serviço.', ativo: false }, headers: h });
+    assert.ok(!(await (await chamar('/api/servicos')).json()).some((s) => s.id === 'doces-para-eventos'));   // oculto
+    const todos = await (await chamar('/api/admin/servicos', { headers: h })).json();
+    assert.equal(todos.find((s) => s.id === 'doces-para-eventos').descricao, 'Texto novo para o serviço.');
+
+    assert.equal((await chamar('/api/admin/servicos/doces-para-eventos', { metodo: 'DELETE', headers: h })).status, 200);
+    assert.equal((await chamar('/api/admin/servicos/doces-para-eventos', { metodo: 'DELETE', headers: h })).status, 404);
+    assert.equal((await chamar('/api/admin/servicos/nao-existe', { metodo: 'PUT', corpo, headers: h })).status, 404);
+});
+
+test('contato: validação e reflexo na página pública', async () => {
+    const h = { Cookie: cookie };
+    const vazio = await (await chamar('/api/contato')).json();
+    assert.equal(vazio.telefone, '');
+    assert.deepEqual(vazio.extras, []);
+    assert.equal((await chamar('/api/admin/contato', { metodo: 'PUT', corpo: {} })).status, 401);
+
+    for (const ruim of [{ telefone: '123' }, { whatsapp: '(11) 9999' }, { email: 'sem-arroba' }, { extras: [{ rotulo: 'Instagram', valor: '' }] }, { extras: 'x' }]) {
+        assert.equal((await chamar('/api/admin/contato', { metodo: 'PUT', corpo: ruim, headers: h })).status, 400, JSON.stringify(ruim));
+    }
+
+    const corpo = {
+        telefone: '(11) 3456-7890', whatsapp: '+55 (11) 98765-4321', email: 'Contato@DoceEncanto.com',
+        endereco: 'Rua Exemplo, 100', horario: 'Quartas, das 09:45 às 10:15',
+        extras: [{ rotulo: 'Instagram', valor: '@doceencanto' }, { rotulo: '', valor: '' }]
+    };
+    const r = await chamar('/api/admin/contato', { metodo: 'PUT', corpo, headers: h });
+    assert.equal(r.status, 200);
+    const publico = await (await chamar('/api/contato')).json();
+    assert.equal(publico.whatsapp, '11987654321');
+    assert.equal(publico.telefone, '1134567890');
+    assert.equal(publico.email, 'contato@doceencanto.com');
+    assert.deepEqual(publico.extras, [{ rotulo: 'Instagram', valor: '@doceencanto' }]);
+
+    await chamar('/api/admin/contato', { metodo: 'PUT', corpo: { telefone: '' }, headers: h });   // apagar tudo
+    const limpo = await (await chamar('/api/contato')).json();
+    assert.equal(limpo.whatsapp, '');
+});
+
 test('admin exclui pedido', async () => {
     assert.equal((await chamar('/api/admin/pedidos/2', { metodo: 'DELETE' })).status, 401);   // sem login
     const h = { Cookie: cookie };
